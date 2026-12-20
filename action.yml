@@ -1,0 +1,22 @@
+name: "MemGuard Agent Memory Firewall"
+description: "Audit AI agent memory stores for prompt poisoning, hidden Unicode, temporal conflicts, stale facts, and PII creep."
+author: "Rashid (metopq)"
+branding:
+  icon: "database"
+  color: "red"
+inputs:
+  store:
+    description: "Path to a JSON, JSONL, or Markdown memory store file."
+    required: true
+  format:
+    description: "Output format: markdown, json, or sarif."
+    required: false
+    default: "markdown"
+runs:
+  using: "composite"
+  steps:
+    - name: Run memguard scan
+      shell: bash
+      env:
+        PYTHONPATH: "${{ github.action_path }}"
+      run: python3 -m memguard.cli scan "${{ inputs.store }}" --format "${{ inputs.format }}"
